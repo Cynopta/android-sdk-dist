@@ -35,7 +35,7 @@ Add the Cynopta SDK to your app module's `build.gradle` (or `build.gradle.kts`):
 
 ```groovy
 dependencies {
-    implementation 'com.github.Cynopta:android-sdk-dist:1.0.29'
+    implementation 'com.github.Cynopta:android-sdk-dist:1.0.30'
 }
 ```
 
