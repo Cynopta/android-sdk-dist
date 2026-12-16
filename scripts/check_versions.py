@@ -31,8 +31,12 @@ warnings = []
 
 
 def read(path):
-    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
-        return f.read()
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            return f.read()
+    except OSError as error:
+        errors.append(f"{path}: cannot read it ({error.strerror}).")
+        return ""
 
 
 def parse(version):
