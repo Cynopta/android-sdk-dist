@@ -119,4 +119,4 @@ Integrate the Cynopta Android SDK into this project:
 - **Target SDK:** Android 16 (API Level 36)
 - **Architectures:** `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` (16 KB page-aligned)
 - **Runtime Permissions:** None required
-- **License:** Proprietary. Contact Cynopta for enterprise licensing.
+- **License:** Proprietary, under the [Cynopta SDK License Agreement](https://www.cynopta.com/sdk-license.html), also in `cynopta-sdk-license-agreement-v1.pdf`. Contact Cynopta for enterprise licensing.

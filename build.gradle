@@ -27,8 +27,8 @@ publishing {
 
                 licenses {
                     license {
-                        name = 'Proprietary'
-                        url = 'https://cynopta.com/terms'
+                        name = 'Cynopta SDK License Agreement'
+                        url = 'https://www.cynopta.com/sdk-license.html'
                     }
                 }
             }
