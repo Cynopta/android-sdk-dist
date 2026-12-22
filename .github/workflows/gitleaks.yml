@@ -20,5 +20,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: python3 -I .github/security/scan.py history
-      - run: python3 -I .github/security/test_scan.py
+      - name: Scan history and tracked files
+        run: python3 -I .github/security/scan.py history
+      - name: Run scanner regression tests
+        run: |
+          python3 -I .github/security/test_scan.py -v 2>&1 | tee "$RUNNER_TEMP/scan-tests.log"
+          {
+            echo '### Scanner tests and checked AAR'
+            echo '```'
+            cat "$RUNNER_TEMP/scan-tests.log"
+            sha256sum cynopta-sdk-release.aar
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
