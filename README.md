@@ -35,9 +35,17 @@ Add the Cynopta SDK to your app module's `build.gradle` (or `build.gradle.kts`):
 
 ```groovy
 dependencies {
-    implementation 'com.github.Cynopta:android-sdk-dist:1.0.30'
+    implementation 'com.github.Cynopta:android-sdk-dist:1.0.31'
 }
 ```
+
+For a direct native Android integration, you can identify the framework in SDK reports by adding this optional entry inside `<application>` in your app's `AndroidManifest.xml`:
+
+```xml
+<meta-data android:name="com.cynopta.sdk.framework.native" android:value="true" />
+```
+
+For Flutter or React Native, leave framework reporting to the Cynopta plugin. The SDK omits the framework when no marker is set or several are enabled.
 
 ### Step 3: Add License & Configuration (`cynopta.json`)
 Obtain your `cynopta.json` file from the Cynopta Portal and place it in your application module's `assets/` directory:
@@ -99,7 +107,10 @@ Integrate the Cynopta Android SDK into this project:
    maven { url 'https://jitpack.io' }
 
 2. Add dependency to app/build.gradle:
-   implementation 'com.github.Cynopta:android-sdk-dist:1.0.29'
+   implementation 'com.github.Cynopta:android-sdk-dist:1.0.31'
+
+   For a direct native Android integration, add the following marker inside the app's `<application>` element to identify the framework in SDK reports. Skip this for Flutter and React Native.
+   `<meta-data android:name="com.cynopta.sdk.framework.native" android:value="true" />`
 
 3. Validate that `cynopta.json` exists in `app/src/main/assets/cynopta.json` (this file should already be downloaded from the Cynopta Portal and placed there by the developer; if missing, prompt the developer to add it before proceeding).
 
