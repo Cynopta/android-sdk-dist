@@ -35,7 +35,7 @@ Add the Cynopta SDK to your app module's `build.gradle` (or `build.gradle.kts`):
 
 ```groovy
 dependencies {
-    implementation 'com.github.Cynopta:android-sdk-dist:1.0.31'
+    implementation 'com.github.Cynopta:android-sdk-dist:1.0.32'
 }
 ```
 
@@ -107,7 +107,7 @@ Integrate the Cynopta Android SDK into this project:
    maven { url 'https://jitpack.io' }
 
 2. Add dependency to app/build.gradle:
-   implementation 'com.github.Cynopta:android-sdk-dist:1.0.31'
+   implementation 'com.github.Cynopta:android-sdk-dist:1.0.32'
 
    For a direct native Android integration, add the following marker inside the app's `<application>` element to identify the framework in SDK reports. Skip this for Flutter and React Native.
    `<meta-data android:name="com.cynopta.sdk.framework.native" android:value="true" />`
