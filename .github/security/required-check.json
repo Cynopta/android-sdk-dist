@@ -1,0 +1,22 @@
+{
+  "name": "Require Gitleaks for public SDK repositories",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "repository_name": {
+      "include": ["android-sdk-dist", "cynopta-flutter", "cynopta-react-native", "ios-sdk-dist"],
+      "exclude": []
+    },
+    "ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "required_status_checks": [{"context": "Gitleaks", "integration_id": 15368}],
+        "strict_required_status_checks_policy": true
+      }
+    }
+  ]
+}

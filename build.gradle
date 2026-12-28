@@ -55,3 +55,11 @@ tasks.register("assemble") {
     description = "Placeholder assemble task for JitPack runner"
     dependsOn "generatePomFileForMavenPublication"
 }
+
+// JitPack runs publishToMavenLocal. Check the exact AAR even outside Actions.
+def scanDistribution = tasks.register('scanDistribution', Exec) {
+    commandLine 'python3', '.github/security/scan.py', 'files', 'cynopta-sdk-release.aar'
+}
+tasks.withType(org.gradle.api.publish.maven.tasks.PublishToMavenLocal).configureEach {
+    dependsOn scanDistribution
+}
